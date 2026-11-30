@@ -39,7 +39,7 @@ int	ft_popen(const char *file, char *const argv[], char type)
 		if (execvp(file, argv) < 0)
 			exit (1);
 	}
-	else if (pid < 0)
+	else if (pid > 0)
 	{
 		if (type == 'r')
 		{
