@@ -73,8 +73,18 @@ node	*add(char **s)
 
 node	*multi(char **s)
 {
-	(void)s;
-	return (NULL);
+	node	*ret = val(s);
+	node	*right;
+
+	while (ret && accept(s, '*'))
+	{
+		if (!(right = val(s)))
+		{
+			destroy_tree(ret);
+			return (NULL);
+		}
+		if (!())
+	}
 }
 
 node	*val(char **s)
