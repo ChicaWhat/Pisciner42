@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <sys/wait.h>
 
-int	ft_picoshell(char **cmds[])
+int	picoshell(char **cmds[])
 {
 	int		i; // Iterador entre comandos
 	pid_t	pid; // Guarda un numero válido creado durante el proceso fork(). (pid == 0 HIJO; pid < 0 PADRE)
@@ -12,7 +12,7 @@ int	ft_picoshell(char **cmds[])
 
 	//! COMPROBAMOS QUE NO NOS PASEN CMDS NULLOS
 	if (!cmds || !*cmds)
-		return (1);
+		return (0);
 
 	i = 0;
 	prev_fd = -1;
@@ -82,19 +82,6 @@ int	ft_picoshell(char **cmds[])
 	while (wait(NULL) > 0)
 	{
 	}
-	/*
-	! SI VEO QUE EN EL EXAMEN NO ME PASA EL PICOSHELL BIEN DEBO DE AÑADIR ESTAS LINEAS DE CODIGO
-	*int		status;
-	*int		ret;
-	*pid_t	wpid;
-	*ret = 0;
-	*while ((wpid = wait(&status)) > 0)
-	*{
-	*	if (status != 0)
-	*		ret = 1;
-	*}
-	*return (ret);
-	**/
 	return (0);
 }
 
