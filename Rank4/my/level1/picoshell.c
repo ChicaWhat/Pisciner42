@@ -1,6 +1,7 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <sys/wait.h>
 
 int	ft_picoshell(char **cmds[])
 {
